@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>読み込み中... - Minecraft_Launcher_Injected (50).html</title>
+    <link id="app-favicon" rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iMjUwMCIgaGVpZ2h0PSIyNTAwIj48ZyBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbWl0ZXJsaW1pdD0iMCI+PHBhdGggZD0iTTAgMGgxMDB2MTAwSDB6IiBmaWxsPSIjNTJhNTM1IiBzdHJva2Utd2lkdGg9IjguODg2Ii8+PHBhdGggZD0iTTIwIDIwdjNoMjB2LTN6bTQwIDB2M2gyMHYtM3pNNDAgNDB2M2gyMHYtM3pNMzAgNTB2M2gxMHYtM3ptMzAgMHYzaDEwdi0zeiIgZmlsbD0iIzJhNjQxYyIgc3Ryb2tlLXdpZHRoPSI3LjExMyIvPjxwYXRoIGQ9Ik0yMCAzOC41djNoMjB2LTN6bTQwIDB2M2gyMHYtM3ptLTIwIDMwdjNoMjB2LTN6bS0xMCAxMHYzaDEwdi0zem0zMCAwdjNoMTB2LTN6IiBmaWxsPSIjODBkMDVkIiBzdHJva2Utd2lkdGg9IjEwLjY5Ii8+PHBhdGggZD0iTTIwIDIxLjVWNDBoMjBWMjEuNXptNDAgMFY0MGgyMFYyMS41em0tMjAgMjB2MTBIMzBWODBoMTBWNzBoMjB2MTBoMTBWNTEuNUg2MHYtMTB6IiBzdHJva2Utd2lkdGg9IjcuNjYzIi8+PC9nPjwvc3ZnPg==">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .card {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e2e8f0;
+            border-top-color: #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 9999px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: #3b82f6;
+            transition: width 0.2s ease;
+        }
+        #status {
+            font-size: 0.9rem;
+            color: #475569;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="spinner" id="spinner"></div>
+        <h1 style="font-size: 1.15rem; margin: 0 0 0.25rem;">コンテンツを読み込んでいます...</h1>
+        <p id="status">キャッシュを確認中...</p>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <script>
+        (async function() {
+            const parts = [
+  "Minecraft_Launcher_Injected (50).html.part001",
+  "Minecraft_Launcher_Injected (50).html.part002",
+  "Minecraft_Launcher_Injected (50).html.part003",
+  "Minecraft_Launcher_Injected (50).html.part004",
+  "Minecraft_Launcher_Injected (50).html.part005",
+  "Minecraft_Launcher_Injected (50).html.part006"
+];
+            const CACHE_DB_NAME = 'HtmlSplitterCacheDB';
+            const CACHE_STORE_NAME = 'pages';
+            const CACHE_KEY = "Minecraft_Launcher_Injected (50).html_6_144370867";
+
+            const statusEl = document.getElementById('status');
+            const progressFill = document.getElementById('progressFill');
+            const spinner = document.getElementById('spinner');
+
+            // IndexedDB を開くヘルパー
+            function openDB() {
+                return new Promise((resolve, reject) => {
+                    const req = indexedDB.open(CACHE_DB_NAME, 1);
+                    req.onupgradeneeded = (e) => {
+                        const db = e.target.result;
+                        if (!db.objectStoreNames.contains(CACHE_STORE_NAME)) {
+                            db.createObjectStore(CACHE_STORE_NAME);
+                        }
+                    };
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                });
+            }
+
+            // キャッシュから取得
+            async function getCache(key) {
+                try {
+                    const db = await openDB();
+                    return new Promise((resolve, reject) => {
+                        const tx = db.transaction(CACHE_STORE_NAME, 'readonly');
+                        const store = tx.objectStore(CACHE_STORE_NAME);
+                        const req = store.get(key);
+                        req.onsuccess = () => resolve(req.result);
+                        req.onerror = () => reject(req.error);
+                    });
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            // キャッシュに保存
+            async function setCache(key, value) {
+                try {
+                    const db = await openDB();
+                    return new Promise((resolve, reject) => {
+            // ページを描画する（元のアイコンも確実に保持）
+            function renderHtml(htmlText) {
+                const savedIcons = Array.from(document.querySelectorAll('link[rel*="icon"]')).map(el => el.outerHTML);
+                document.open();
+                document.write(htmlText);
+                document.close();
+                // 展開後のHTMLにアイコン設定が無ければ、ローダーが保持していたアイコンを再適用
+                if (savedIcons.length > 0 && !document.querySelector('link[rel*="icon"]')) {
+                    savedIcons.forEach(tag => {
+                        const temp = document.createElement('div');
+                        temp.innerHTML = tag;
+                        if (temp.firstChild) {
+                            document.head.appendChild(temp.firstChild);
+                        }
+                    });
+                }
+            }
+
+            try {
+                // 1. キャッシュが存在すれば通信なしで即時表示
+                const cachedHtml = await getCache(CACHE_KEY);
+                if (cachedHtml) {
+                    renderHtml(cachedHtml);
+                    return;
+                }
+
+                // 2. 初回は全パートを並列（同時）ダウンロードして超高速化
+                let loadedCount = 0;
+                statusEl.textContent = `高速並列ダウンロード中... (0 / ${parts.length})`;
+
+                const fetchPromises = parts.map(async (partName) => {
+                    const response = await fetch('./' + encodeURIComponent(partName), {
+                        cache: 'force-cache'
+                    });
+                    if (!response.ok) {
+                        throw new Error(`${partName} の読み込みに失敗しました (HTTP ${response.status})`);
+                    }
+                    const buffer = await response.arrayBuffer();
+                    loadedCount++;
+                    statusEl.textContent = `高速並列ダウンロード中... (${loadedCount} / ${parts.length})`;
+                    progressFill.style.width = `${(loadedCount / parts.length) * 100}%`;
+                    return buffer;
+                });
+
+                const buffers = await Promise.all(fetchPromises);
+
+                statusEl.textContent = 'ページを展開＆キャッシュ保存中...';
+                const combinedBlob = new Blob(buffers, { type: 'text/html;charset=utf-8' });
+                const htmlText = await combinedBlob.text();
+
+                // 次回以降の即時表示のためにキャッシュ保存（非同期で実行して描画を待たせない）
+                setCache(CACHE_KEY, htmlText);
+
+                renderHtml(htmlText);
+            } catch (error) {
+                console.error(error);
+                spinner.style.display = 'none';
+                progressFill.style.backgroundColor = '#ef4444';
+                statusEl.style.color = '#ef4444';
+                statusEl.textContent = 'エラー: ' + error.message;
+            }
+        })();
+    </script>
+</body>
+</html>
